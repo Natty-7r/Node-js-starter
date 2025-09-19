@@ -1,6 +1,7 @@
-import "dotenv/config";
-import http from "http";
-import app from "./app";
+import 'dotenv/config';
+import http from 'http';
+import { logger } from '../libs/logger';
+import app from './app';
 
 export const startServer = () => {
   const port = process.env.PORT || 3000;
@@ -8,20 +9,20 @@ export const startServer = () => {
 
   // Start server
   server.listen(port, () => {
-    console.log(`🚀 Server running at http://localhost:${port}`);
+    logger.log(`🚀 Server running at http://localhost:${port}`);
   });
 
   // Global error handling
-  server.on("error", (err: NodeJS.ErrnoException) => {
-    if (err.syscall !== "listen") throw err;
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.syscall !== 'listen') throw err;
 
     switch (err.code) {
-      case "EACCES":
-        console.error("❌ Port requires elevated privileges");
+      case 'EACCES':
+        logger.error('❌ Port requires elevated privileges');
         process.exit(1);
         break;
-      case "EADDRINUSE":
-        console.error("❌ Port is already in use");
+      case 'EADDRINUSE':
+        logger.error('❌ Port is already in use');
         process.exit(1);
         break;
       default:
@@ -31,12 +32,12 @@ export const startServer = () => {
 
   // Graceful shutdown
   const shutdown = () => {
-    console.log("🛑 Server shutting down...");
+    logger.log('🛑 Server shutting down...');
     server.close(() => process.exit(0));
   };
 
-  process.on("SIGINT", shutdown);
-  process.on("SIGTERM", shutdown);
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
 
   return server;
 };
