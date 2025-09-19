@@ -3,20 +3,19 @@
   "version": "1.0.0",
   "description": "Production-ready Node.js starter with TypeScript, Express, and enterprise-grade configuration",
   "main": "dist/index.js",
- "scripts": {
-  "build": "tsc",
-  "start": "node dist/index.js",
-  "dev": "nodemon src/index.ts",
-  "format": "prettier --write src/**/*.ts",
-  "test": "jest",
-  "test:cov": "jest --coverage",
-  "prepare": "husky",
-  "lint": "eslint . --max-warnings=0"
-},
-"lint-staged": {
-  "*.ts": "eslint --fix"
-},
-
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon src/index.ts",
+    "format": "prettier --write src/**/*.ts",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "prepare": "husky",
+    "lint": "eslint . --max-warnings=0"
+  },
+  "lint-staged": {
+    "*.ts": "eslint --fix"
+  },
   "keywords": [
     "nodejs",
     "typescript",
@@ -32,6 +31,8 @@
     "express": "^4.18.2",
     "helmet": "^7.1.0",
     "morgan": "^1.10.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "uuid": "^13.0.0",
     "winston": "^3.17.0",
     "winston-daily-rotate-file": "^5.0.0"
@@ -44,6 +45,8 @@
     "@types/express": "^4.17.21",
     "@types/morgan": "^1.9.9",
     "@types/node": "^20.19.17",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "@types/uuid": "^10.0.0",
     "@types/winston": "^2.4.4",
     "eslint": "^9.35.0",
