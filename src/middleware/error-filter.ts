@@ -20,7 +20,6 @@ export const createErrorFilter =
     const appError = error as AppError;
     const messageResponse = appError.message || 'Internal Server Error';
     const property = appError.property;
-
     let stackInfo;
     if (appError.stack) {
       stackInfo = parseStackTrace(appError.stack);

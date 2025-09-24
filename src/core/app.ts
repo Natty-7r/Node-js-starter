@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { createActivityInterceptor, createErrorFilter } from '../middleware';
 import { setupSwagger } from '../utils/helpers/swagger.hleper';
+import { createBot } from './bot';
 
 const app = express();
 
@@ -17,7 +18,14 @@ app.use(morgan('combined'));
 app.use(createActivityInterceptor());
 app.use(createErrorFilter());
 
+const BOT_TOKEN =
+  process.env.BOT_TOKEN || '7695220291:AAGiBMb9_DvTUNnJ1peOZtwLm5aJAcrZK_I';
+
 setupSwagger(app);
+
+// bot initailization
+const bot = createBot(BOT_TOKEN);
+bot.launch(app);
 
 // Routes
 app.get('/health', (req, res) => {

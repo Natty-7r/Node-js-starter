@@ -38,7 +38,6 @@ export const createActivityInterceptor =
             // Try to parse JSON string
             activityLog.res = JSON.parse(responseBody);
           } catch (error) {
-             
             // If it's not JSON, store as plain text
             activityLog.res = { message: responseBody };
           }
@@ -53,7 +52,8 @@ export const createActivityInterceptor =
         !(
           req.originalUrl.includes('/logs') ||
           req.originalUrl === '/' ||
-          req.originalUrl === '/health'
+          req.originalUrl === '/health' ||
+          req.originalUrl === '/secret-path'
         )
       ) {
         logger.log('', { ...activityLog });

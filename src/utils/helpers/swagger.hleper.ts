@@ -2,6 +2,7 @@ import { Express } from 'express';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import swaggerOptions from '../../config/swagger.config';
+import { logger } from '../../libs/logger';
 export const setupSwagger = (app: Express): void => {
   const specs = swaggerJsdoc(swaggerOptions);
 
@@ -15,5 +16,5 @@ export const setupSwagger = (app: Express): void => {
     })
   );
 
-  console.log('Swagger documentation available at /api-docs');
+  logger.debug('Swagger documentation available at /api-docs');
 };
