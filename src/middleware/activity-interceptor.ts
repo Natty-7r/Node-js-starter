@@ -56,7 +56,7 @@ export const createActivityInterceptor =
           req.originalUrl === '/secret-path'
         )
       ) {
-        logger.log('', { ...activityLog });
+        // logger.log('', { ...activityLog });
       }
     });
 

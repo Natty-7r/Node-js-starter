@@ -30,9 +30,9 @@ export const botActivityInterceptor = (ctx: BotContext, next: any) => {
       //     : 'Non-text message',
     };
 
-    logger.log('', {
-      ...loggerResponse,
-    });
+    // logger.log('', {
+    //   ...loggerResponse,
+    // });
 
     next();
   } catch (error) {

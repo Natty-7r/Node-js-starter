@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // 
+  url      = env("DATABASE_URL")
+}
+
+model BaAgent {
+  id        String      @id @default(cuid())
+  username  String      @unique
+  password  String     
+  fullName  String
+  sessions  BaSession[]
+}
+
+model BaSession {
+  id         String   @id @default(cuid())
+  telegramId BigInt   @unique
+  agentId    String
+  agent      BaAgent  @relation(fields: [agentId], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

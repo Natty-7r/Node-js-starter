@@ -1,7 +1,8 @@
 import { Scenes } from 'telegraf';
-import { StartService } from './start.service';
+import { SCENE_NAME } from '../../utils/contants/base.contant';
+import { BotContext } from '../../utils/types/bot.type';
 import { StartFormatter } from './start.formatter';
-import { BotContext } from '../../../utils/types/bot.type';
+import { StartService } from './start.service';
 
 export class StartScene {
   private scene: Scenes.WizardScene<BotContext>;
@@ -16,7 +17,7 @@ export class StartScene {
 
   private createScene(): Scenes.WizardScene<BotContext> {
     const scene = new Scenes.WizardScene<BotContext>(
-      'start-scene',
+      SCENE_NAME.START,
       // Step 1: Welcome message and user registration
       async (ctx) => {
         try {
@@ -123,7 +124,7 @@ export class StartScene {
   }
 
   public getSceneName(): string {
-    return 'start-scene';
+    return SCENE_NAME.START;
   }
 }
 
